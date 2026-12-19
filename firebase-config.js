@@ -1,11 +1,10 @@
-// إعدادات Firebase (تُملأ من Project settings > General > Your apps > Web app). هذه القيم غير سرية.
-// اتركها null لتعطيل الإشعارات.
-self.FIREBASE_CONFIG = null;
-/* مثال:
 self.FIREBASE_CONFIG = {
-  apiKey: "...", authDomain: "....firebaseapp.com", projectId: "...",
-  storageBucket: "....appspot.com", messagingSenderId: "...", appId: "..."
+  apiKey: "AIzaSyD7MsU49Tceq1tO55SGr3zIekkbEKgKI1c",
+  authDomain: "dar-alarqam-nwera.firebaseapp.com",
+  projectId: "dar-alarqam-nwera",
+  storageBucket: "dar-alarqam-nwera.firebasestorage.app",
+  messagingSenderId: "45985345277",
+  appId: "1:45985345277:web:e1da97f55e1565ef98d894",
+  measurementId: "G-MJEE004FMK"
 };
-*/
-// المفتاح العام (Web Push certificates > Key pair)
-self.FIREBASE_VAPID = '';
+self.FIREBASE_VAPID = "BMARBehdEmITHrmwxKuGfUssn4AbNZsRtvb7IDgRbAm1VL8KNvXKbBEykvSdYaBHFdZ9wJCBD4LQGZpAWjK8Cj4";
