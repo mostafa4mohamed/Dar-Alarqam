@@ -125,6 +125,60 @@
   });
   window.addEventListener('appinstalled', function () { standalone = true; env(); });
 
+  // ---- إشعارات Firebase (تُفعَّل عند تعبئة firebase-config.js) ----
+  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var registered = false, pushBtn = null;
+  function fbCfg() { return self.FIREBASE_CONFIG && self.FIREBASE_CONFIG.apiKey ? self.FIREBASE_CONFIG : null; }
+  function pushSupported() { return 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window; }
+  function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  function session() {   // جلسة الصفحة الحالية (متغيرات الصفحة نفسها)
+    try {
+      if (PAGE === 'admin') return (typeof token !== 'undefined' && token) ? { fn: 'registerPushA', args: [token] } : null;
+      return (typeof group !== 'undefined' && group && typeof code !== 'undefined' && code) ? { fn: 'registerPushT', args: [group, code] } : null;
+    } catch (e) { return null; }
+  }
+  function registerPush(interactive) {
+    var c = fbCfg(), w = session();
+    if (!c || !w || !pushSupported() || offline) return Promise.resolve(false);
+    return (interactive ? Notification.requestPermission() : Promise.resolve(Notification.permission)).then(function (p) {
+      if (p !== 'granted') return false;
+      return loadScript(SDK + 'firebase-app-compat.js').then(function () { return loadScript(SDK + 'firebase-messaging-compat.js'); })
+        .then(function () { return navigator.serviceWorker.ready; })
+        .then(function (reg) {
+          if (!firebase.apps.length) firebase.initializeApp(c);
+          var m = firebase.messaging();
+          m.onMessage(function (pl) {   // والصفحة مفتوحة: نعرض الإشعار بأنفسنا
+            var n = pl.notification || {};
+            reg.showNotification(n.title || 'منصة المتابعة', { body: n.body || '', icon: 'icons/icon-192.png', data: { darLink: (pl.fcmOptions && pl.fcmOptions.link) || location.href } });
+          });
+          return m.getToken({ vapidKey: self.FIREBASE_VAPID, serviceWorkerRegistration: reg });
+        })
+        .then(function (tok) {
+          if (!tok) return false;
+          return new Promise(function (res) {
+            google.script.run.withSuccessHandler(function () { try { localStorage.setItem('fcmTok', tok); } catch (e) {} res(true); })
+              .withFailureHandler(function () { res(false); })[w.fn].apply(null, w.args.concat([tok]));
+          });
+        });
+    }).catch(function () { return false; });
+  }
+  // عند تسجيل الخروج: إلغاء ربط هذا الجهاز بالإشعارات
+  window.darUnreg = function () {
+    var t = null; try { t = localStorage.getItem('fcmTok'); localStorage.removeItem('fcmTok'); } catch (e) {}
+    if (!t) return;
+    try { navigator.sendBeacon(EXEC, new Blob([JSON.stringify({ fn: 'unregisterPush', args: [t] })], { type: 'text/plain;charset=utf-8' })); } catch (e) {}
+  };
+  function pushUi() {
+    if (registered || offline || !fbCfg() || !pushSupported() || !session()) { if (pushBtn && !session()) { pushBtn.remove(); pushBtn = null; } return; }
+    if (Notification.permission === 'granted') { registered = true; registerPush(false).then(function (ok) { if (!ok) registered = false; }); return; }
+    if (Notification.permission !== 'default' || pushBtn || !document.body) return;
+    pushBtn = document.createElement('button'); pushBtn.type = 'button'; pushBtn.textContent = '🔔 تفعيل الإشعارات';
+    pushBtn.style.cssText = 'position:fixed;left:12px;bottom:56px;z-index:99998;width:auto;margin:0;padding:9px 16px;background:#14573b;color:#fff;border:0;border-radius:22px;font:600 14px Cairo,Tahoma,Arial,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer';
+    pushBtn.onclick = function () { registerPush(true).then(function (ok) { registered = ok; if (pushBtn) { pushBtn.remove(); pushBtn = null; } }); };
+    document.body.appendChild(pushBtn);
+  }
+  setInterval(pushUi, 2500);
+
   // ---- تحميل الصفحة نفسها (مع نسخة احتياطية للعمل دون اتصال) ----
   function splash(html) {
     document.body.innerHTML = '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:16px Cairo,Tahoma,Arial,sans-serif;color:#14573b;text-align:center;padding:20px">' + html + '</div>';
@@ -149,6 +203,7 @@
         document.getElementById('retry').onclick = boot; return;
       }
       document.open(); document.write(html); document.close();
+      document.title = PAGE === 'admin' ? 'منصة المتابعة — الإشراف' : 'منصة المتابعة';
       var h = document.head;
       [['manifest', PAGE === 'admin' ? 'admin.webmanifest' : 'manifest.webmanifest'], ['apple-touch-icon', 'icons/apple-touch-icon.png'], ['icon', 'icons/favicon.png']].forEach(function (p) {
         var l = document.createElement('link'); l.rel = p[0]; l.href = p[1]; h.appendChild(l);
