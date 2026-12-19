@@ -1,0 +1,20 @@
+{
+  "name": "منصة المتابعة — الإشراف",
+  "short_name": "الإشراف",
+  "description": "منصة متابعة المحفظين والمحفظات — دار الأرقم بن أبي الأرقم بالنويرة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "admin.html",
+  "scope": "./",
+  "id": "admin",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#14573b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
