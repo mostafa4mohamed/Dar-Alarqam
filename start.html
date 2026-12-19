@@ -6,6 +6,8 @@
 <title>منصة المتابعة — دار الأرقم</title>
 <meta name="theme-color" content="#14573b">
 <link rel="icon" href="icons/favicon.png">
+<link rel="manifest" href="start.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f3f6f4;font-family:Cairo,Tahoma,Arial,sans-serif;color:#14573b;padding:20px;text-align:center}
 img{width:96px;height:96px}h1{font-size:20px;margin:0}p{margin:0;color:#667;font-size:14px}
@@ -19,5 +21,6 @@ a.alt{background:#fff;color:#14573b;border:2px solid #14573b}
 <p>دار الأرقم بن أبي الأرقم بالنويرة</p>
 <a href="index.html">👩‍🏫 المحفظون والمحفظات</a>
 <a class="alt" href="admin.html">🧑‍💼 الإشراف</a>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+{
+  "name": "منصة المتابعة — دار الأرقم",
+  "short_name": "دار الأرقم",
+  "description": "منصة متابعة دار الأرقم بن أبي الأرقم بالنويرة: المحفظون والمحفظات والإشراف",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "start.html",
+  "scope": "./",
+  "id": "start",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f4",
+  "theme_color": "#14573b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
