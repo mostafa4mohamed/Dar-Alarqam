@@ -8,6 +8,11 @@
 <link rel="icon" href="icons/favicon.png">
 <link rel="manifest" href="start.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>(function(){try{var q=location.search.indexOf('choose')>=0;if(q)return;var l=localStorage.getItem('darLast'),t=null;
+if(l==='admin'&&localStorage.getItem('adTokL'))t='admin.html';
+else if(l==='teacher'&&localStorage.getItem('darSess'))t='index.html';
+else if(!l){if(localStorage.getItem('darSess'))t='index.html';else if(localStorage.getItem('adTokL'))t='admin.html';}
+if(t){document.documentElement.style.display='none';location.replace(t)}}catch(e){}})();</script>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f3f6f4;font-family:Cairo,Tahoma,Arial,sans-serif;color:#14573b;padding:20px;text-align:center}
 img{width:96px;height:96px}h1{font-size:20px;margin:0}p{margin:0;color:#667;font-size:14px}
@@ -16,11 +21,11 @@ a.alt{background:#fff;color:#14573b;border:2px solid #14573b}
 </style>
 </head>
 <body>
-<img src="icons/icon-192.png" alt="">
+<img src="icons/logo-t.png" alt="">
 <h1>منصة المتابعة</h1>
 <p>دار الأرقم بن أبي الأرقم بالنويرة</p>
-<a href="index.html">👩‍🏫 المحفظون والمحفظات</a>
-<a class="alt" href="admin.html">🧑‍💼 الإشراف</a>
+<a href="index.html" onclick="try{localStorage.setItem('darLast','teacher')}catch(e){}">👩‍🏫 المحفظون والمحفظات</a>
+<a class="alt" href="admin.html" onclick="try{localStorage.setItem('darLast','admin')}catch(e){}">🧑‍💼 الإشراف</a>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>

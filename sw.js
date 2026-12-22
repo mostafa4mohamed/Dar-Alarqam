@@ -1,6 +1,6 @@
 // عامل الخدمة: يحفظ ملفات الغلاف للعمل دون اتصال، ويستقبل إشعارات Firebase
-const CACHE = 'dar-shell-v4';
-const SHELL = ['./', 'index.html', 'admin.html', 'start.html', 'app.js', 'firebase-config.js', 'manifest.webmanifest', 'admin.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png'];
+const CACHE = 'dar-shell-v5';
+const SHELL = ['./', 'index.html', 'admin.html', 'start.html', 'app.js', 'firebase-config.js', 'manifest.webmanifest', 'admin.webmanifest', 'icons/icon-192.png', 'icons/logo-t.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png'];
 try {
   importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js', 'firebase-config.js');
   if (self.FIREBASE_CONFIG && self.FIREBASE_CONFIG.apiKey) { firebase.initializeApp(self.FIREBASE_CONFIG); firebase.messaging(); }
