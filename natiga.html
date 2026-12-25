@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نتيجة اختبار الربع السنوي الثاني - دار الأرقم بالنويرة</title>
+<meta name="description" content="استعلم عن النتيجة بالرقم القومي للطالب">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نتيجة اختبار الربع السنوي الثاني 2026م - 1448هـ">
+<meta property="og:description" content="دار الأرقم بالنويرة: استعلم عن النتيجة بالرقم القومي للطالب">
+<meta property="og:image" content="https://mostafa4mohamed.github.io/Dar-Alarqam/icons/icon-512.png">
+<meta name="theme-color" content="#14573b">
+<link rel="icon" href="icons/favicon.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f0f9f4;font:bold 16px Cairo,Tahoma,Arial,sans-serif;color:#14573b;text-align:center;padding:20px;box-sizing:border-box}
+button{padding:12px 26px;border:0;border-radius:10px;background:#14573b;color:#fff;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<img src="icons/icon-192.png" width="96" height="96" alt="">
+<div id="t">جارٍ فتح صفحة النتيجة…</div>
+<script>
+// غلاف صفحة النتيجة: يحمّل الصفحة من منصة دار الأرقم ويتصل بها مباشرة، بدون الحاجة لحساب جوجل
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbzQmL4lS8oE93jXJYfywRR6WjnzQmLoWDwvmaT-pYXT3WefJBLkqsiyLaZriGeYehUy/exec';
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function get(url, opt, check, tries) {   // إعادة المحاولة عند الزحام
+    return fetch(url, opt).then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); }).then(check).catch(function (e) {
+      if (tries <= 1) throw e;
+      return wait(1500 + Math.random() * 2500).then(function () { return get(url, opt, check, tries - 1); });
+    });
+  }
+  function call(fn, args) {
+    return get(EXEC, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) }, JSON.parse, fn === 'resComplain' ? 1 : 3)
+      .catch(function () { throw new Error('الصفحة عليها زحام أو الاتصال ضعيف، انتظر/ي قليلًا ثم حاول/ي مرة أخرى'); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error || 'خطأ'); return j.v; });
+  }
+  function runner(ok, bad) {
+    return new Proxy({}, { get: function (_, k) {
+      if (k === 'withSuccessHandler') return function (f) { return runner(f, bad); };
+      if (k === 'withFailureHandler') return function (f) { return runner(ok, f); };
+      return function () { call(String(k), [].slice.call(arguments)).then(function (v) { if (ok) ok(v); }, function (e) { if (bad) bad(e); }); };
+    } });
+  }
+  window.google = { script: {} };
+  Object.defineProperty(window.google.script, 'run', { get: function () { return runner(null, null); } });
+  function boot() {
+    get(EXEC + '?api=html&page=result', { credentials: 'omit', cache: 'no-store' }, function (t) { if (t.indexOf('id="nid"') < 0) throw new Error('html'); return t; }, 3).then(function (t) {
+      document.open(); document.write(t); document.close();
+    }).catch(function () {
+      document.getElementById('t').textContent = 'تعذر فتح الصفحة، تحقق/ي من الإنترنت ثم حاول/ي مرة أخرى';
+      if (!document.querySelector('button')) { var b = document.createElement('button'); b.textContent = 'إعادة المحاولة'; b.onclick = function () { document.getElementById('t').textContent = 'جارٍ فتح صفحة النتيجة…'; b.remove(); boot(); }; document.body.append(b); }
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
